@@ -1,8 +1,11 @@
 import { defineConfig } from 'vite';
+import { localFixtureApi } from './src/fixture-server';
 import { resolve } from 'node:path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  plugins: mode === 'pages' ? [] : [localFixtureApi()],
   base: '/',
+  optimizeDeps: { include: ['@bryntum/scheduler-enterprise'] },
   build: {
     rollupOptions: {
       input: {
@@ -14,4 +17,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

@@ -62,7 +62,7 @@ jobs:
         run: pnpm test:e2e
 
       - name: Build
-        run: pnpm build
+        run: pnpm build --mode pages
 
       - name: Install scheduler review dependencies
         run: pnpm --dir .sources/revogrid-scheduler-review-samples install --frozen-lockfile --ignore-workspace

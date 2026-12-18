@@ -1,2 +1,4 @@
 onlyBuiltDependencies:
   - esbuild
+overrides:
+  '@revolist/rv-pro-trial': https://trial.rv-grid.com/@revolist/rv-pro-trial/-/df9298472873e0b2d516f6019e71fbec25a81e98

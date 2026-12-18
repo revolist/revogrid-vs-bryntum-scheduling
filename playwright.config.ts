@@ -12,6 +12,10 @@ export default defineConfig({
     baseURL: benchmarkUrl,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    launchOptions: process.env.BROWSER_EXECUTABLE
+      ? { executablePath: process.env.BROWSER_EXECUTABLE }
+      : undefined,
+    timezoneId: 'UTC',
   },
   projects: [
     {
@@ -20,7 +24,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev --host 127.0.0.1 --port 4173',
+    command: process.env.SCHEDULER_TEST_PREVIEW
+      ? 'vite preview --host 127.0.0.1 --port 4173 --strictPort'
+      : 'vite --host 127.0.0.1 --port 4173 --strictPort',
     url: benchmarkUrl,
     reuseExistingServer: !process.env.CI,
   },

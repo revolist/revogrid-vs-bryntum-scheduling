@@ -2,7 +2,7 @@
   "name": "revogrid-vs-bryntum-scheduling",
   "version": "1.0.0",
   "private": true,
-  "description": "A reproducible visual distinction between RevoGrid Gantt resource planning and Event Scheduler.",
+  "description": "Reproducible RevoGrid and Bryntum resource scheduling examples",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -18,19 +18,17 @@
     "record": "node scripts/record-demo.mjs"
   },
   "dependencies": {
-    "@revolist/revogrid": "4.24.2",
-    "@revolist/revogrid-enterprise": "npm:@revolist/rv-enterprise-trial@2.4.0",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@2.4.0"
+    "@bryntum/core-enterprise": "8.0.3",
+    "@bryntum/scheduler-enterprise": "8.0.3",
+    "@revolist/gantt": "https://trial.rv-grid.com/@revolist/gantt-trial/-/21f8623d9c23af71986d0b60e838ca71e9dee85a",
+    "@revolist/revogrid": "4.35.0",
+    "@revolist/revogrid-pro": "https://trial.rv-grid.com/@revolist/rv-pro-trial/-/df9298472873e0b2d516f6019e71fbec25a81e98",
+    "@revolist/scheduler": "https://trial.rv-grid.com/@revolist/scheduler-trial/-/ff702130035914bddd5041b4878f9596d655e755"
   },
   "devDependencies": {
     "@playwright/test": "1.59.1",
     "@types/node": "24.12.2",
     "typescript": "5.9.3",
     "vite": "7.3.5"
-  },
-  "pnpm": {
-    "overrides": {
-      "@revolist/revogrid@4.24.2": "https://registry.npmjs.org/@revolist/revogrid/-/revogrid-4.24.2.tgz"
-    }
   }
 }
