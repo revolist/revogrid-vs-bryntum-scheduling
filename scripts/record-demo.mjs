@@ -14,7 +14,7 @@ await mkdir(rawVideoDirectory, { recursive: true });
 
 const server = spawn(
   'pnpm',
-  ['dev', '--host', '127.0.0.1', '--port', '4173'],
+  ['dev', '--host', '127.0.0.1', '--port', '4173', '--strictPort'],
   { cwd: root, stdio: 'ignore' },
 );
 
@@ -54,9 +54,10 @@ async function drag(source, target, page) {
 let browser;
 try {
   await waitForServer();
-  browser = await chromium.launch();
+  browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
+    timezoneId: 'UTC',
     recordVideo: {
       dir: rawVideoDirectory,
       size: { width: 1440, height: 900 },
@@ -74,7 +75,7 @@ try {
   await page
     .getByRole('heading', { name: 'RevoGrid Gantt — resource-planning view' })
     .scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1200);
+  await page.locator('#gantt-grid').waitFor({ state: 'visible' });
 
   await page
     .getByRole('heading', {
@@ -93,6 +94,7 @@ try {
       '#event-scheduler-grid [data-event-scheduler-resource="nina"][data-event-scheduler-date="2026-08-05"][data-event-scheduler-slot="0"]:visible',
     )
     .first();
+  await hotfix.waitFor({ state: 'visible' });
   await hotfix.hover();
   await page.waitForTimeout(700);
   await drag(hotfix, ninaAug5, page);

@@ -1,13 +1,10 @@
 import type {
-  AssignmentEntity,
-  CalendarEntity,
-  EventSchedulerAvailabilityEntity,
-  EventSchedulerEventEntity,
-  EventSchedulerResourceEntity,
-  GanttTaskSourceRow,
-  ISODateString,
-  ResourceEntity,
-} from '@revolist/revogrid-enterprise';
+  AssignmentEntity, CalendarEntity, GanttTaskSourceRow, ISODateString, ResourceEntity,
+} from '@revolist/gantt';
+import type {
+  EventSchedulerAssignmentEntity, EventSchedulerAvailabilityEntity,
+  EventSchedulerEventEntity, EventSchedulerResourceEntity,
+} from '@revolist/scheduler';
 
 export const DATE_RANGE = { start: '2026-08-03', end: '2026-08-09' };
 export const CALENDAR_ID = 'benchmark-calendar';
@@ -109,7 +106,8 @@ export const schedulerResources: EventSchedulerResourceEntity[] = resources.map(
 );
 
 export const schedulerEvents: EventSchedulerEventEntity[] = events.map(
-  ({ confirmed: _, ...item }) => item,
+  ({ confirmed: _, resourceId, ...item }) =>
+    item.id === 'release-notes' ? item : { ...item, resourceId },
 );
 
 export const schedulerAvailability: EventSchedulerAvailabilityEntity[] = [
@@ -123,3 +121,34 @@ export const schedulerAvailability: EventSchedulerAvailabilityEntity[] = [
     endDateTime: '2026-08-08T00:00:00.000Z',
   },
 ];
+
+/** A single logical event with an additional reader, not a copied event. */
+export const schedulerAssignments: EventSchedulerAssignmentEntity[] = [
+  { id: 'release-notes-sam', eventId: 'release-notes', resourceId: 'sam' },
+  { id: 'release-notes-lisa', eventId: 'release-notes', resourceId: 'lisa' },
+];
+
+export const versions = {
+  revoGrid: '4.35.0',
+  revoScheduler: '4.11.1',
+  bryntum: '8.0.3',
+} as const;
+
+/** Exact same records are passed to both vendor mounts for the virtualization smoke. */
+export function createScaleFixture() {
+  const scaleResources: EventSchedulerResourceEntity[] = Array.from({ length: 500 }, (_, index) => ({
+    id: `team-${index + 1}`,
+    name: `Release team ${index + 1}`,
+    capacity: 1,
+  }));
+  const scaleEvents: EventSchedulerEventEntity[] = scaleResources.flatMap(({ id }, index) =>
+    [3, 4, 5, 6].map((day, offset) => event(
+      `task-${index + 1}-${offset + 1}`,
+      `Check ${index + 1}.${offset + 1}`,
+      String(id),
+      `2026-08-0${day}`,
+      `2026-08-0${day + 1}`,
+    )),
+  );
+  return { resources: scaleResources, events: scaleEvents };
+}

@@ -117,3 +117,38 @@ revo-grid {
     padding: 16px;
   }
 }
+
+#series-status:empty {
+  display: none;
+}
+
+.release-hotfix {
+  font-weight: 700;
+}
+
+.demo-grid-frame,
+#bryntum-mount {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#gantt-case-results {
+  max-height: 32rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  #scheduler-surface code, #gantt-surface code {
+    overflow-wrap: anywhere;
+  }
+}
+
+#gantt-mount {
+  min-height: 410px;
+}
+
+#bryntum-mount {
+  min-height: 478px;
+}
