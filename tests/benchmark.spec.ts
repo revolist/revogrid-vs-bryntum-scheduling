@@ -224,6 +224,10 @@ test('creates a draft by dragging and commits it using the editor', async ({ pag
   await drag(page, cell(page, 'sam', '2026-08-06'), cell(page, 'sam', '2026-08-07'));
   const dialog = page.getByRole('dialog').filter({ has: page.getByRole('textbox', { name: 'Title' }) });
   await expect(dialog.getByRole('heading', { name: 'New event' })).toBeVisible();
+  const sections = dialog.locator('section');
+  await expect(sections.first()).toBeVisible();
+  await expect(sections.first()).toHaveCSS('border-top-width', '0px');
+  await expect(sections.first()).toHaveCSS('margin-top', '0px');
   await dialog.getByRole('textbox', { name: 'Title' }).fill('New planning check');
   await dialog.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.locator('[data-event-scheduler-event-id]').filter({ hasText: 'New planning check' })).toBeVisible();

@@ -29,11 +29,11 @@ h1 {
 }
 
 header p,
-section p {
+main > section > p {
   color: #616161;
 }
 
-section {
+main > section {
   margin-top: 24px;
   border: 1px solid #d4d4d4;
   border-radius: 16px;
@@ -61,7 +61,7 @@ code {
   padding: 7px 9px;
 }
 
-section p {
+main > section > p {
   margin: 18px 0 12px;
 }
 
@@ -113,7 +113,7 @@ revo-grid {
     padding: 24px 12px;
   }
 
-  section {
+  main > section {
     padding: 16px;
   }
 }
