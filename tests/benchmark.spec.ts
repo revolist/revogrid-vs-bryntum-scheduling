@@ -64,6 +64,9 @@ test('shows the Gantt resource view and dedicated Scheduler', async ({ page }) =
 
   await page.locator('#gantt-mount').scrollIntoViewIfNeeded();
   await expect(page.locator('#gantt-grid')).toBeVisible();
+  await expect(page.locator('#gantt-grid')).toContainText('Alex Morgan');
+  await expect(page.locator('#gantt-grid')).toContainText('Lisa Wong');
+  await expect(page.locator('#gantt-grid')).toContainText('200% max');
   const state = await page.evaluate(async () => {
     const gantt = document.querySelector<HTMLRevoGridElement>('#gantt-grid')!;
     const scheduler = document.querySelector<HTMLRevoGridElement>('#event-scheduler-grid')!;

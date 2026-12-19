@@ -64,7 +64,7 @@ app.innerHTML = `
         <span class="blocked">Pink = unavailable</span>
       </p>
       <p>Then try moving it to Nina’s pink Friday slot: the drop should be rejected. Release notes is one event assigned to Sam and Lisa. Double-click an event to edit it, drag either edge to resize it, or drag an empty range to create a draft.</p>
-      <p>Ravi’s weekend is closed. Drop his regression pass on Saturday to test rejection, not automatic rollover. The handoff link is visual; changing an event here does not reschedule another event.</p>`}
+      <p>Ravi’s weekend is closed. Drop his regression pass on Saturday to test rejection, not automatic rollover.</p>`}
       <p><button type="button" id="zoom-scheduler">Zoom in</button> <button type="button" id="create-series">Create 3 daily readiness checks</button></p>
       <output id="series-status" aria-live="polite"></output>
       <output id="status" aria-live="polite">Ready — move Hotfix deploy to Nina.</output>
@@ -162,7 +162,6 @@ const schedulerConfig: EventSchedulerConfig = {
       workingHours: { start: '00:00', end: '24:00' },
     }],
   },
-  dependencies: [{ predecessorEventId: 'design-handoff', successorEventId: 'hotfix-deploy' }],
   rowSize: 68,
   resourceColumnSize: matchMedia('(max-width: 640px)').matches ? 144 : 210,
   timelineColumnSize: 124,

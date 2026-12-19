@@ -31,6 +31,8 @@ export function mountGanttReference(container: HTMLElement) {
     plugins: [GanttPlugin],
     gantt: ganttConfig,
     ganttCalendars: [ganttCalendar],
+    ganttResources: structuredClone(ganttResources),
+    ganttAssignments: structuredClone(ganttAssignments),
     columns: [
       createDefaultTaskTableColumn('name'),
       createDefaultTaskTableColumn('resourceRole'),
