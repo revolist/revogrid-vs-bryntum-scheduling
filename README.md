@@ -25,7 +25,7 @@ The optional BROWSER_EXECUTABLE test variable selects an externally installed Ch
 | RevoGrid Gantt reference and engine cases | Core 4.35.0; gantt-trial and rv-pro-trial 4.11.1 | Public evaluation packages; Pro Advanced for production |
 | Bryntum Scheduler | @bryntum/scheduler-enterprise and @bryntum/core-enterprise 8.0.3 | Commercial Enterprise; the local trial needs no license key |
 
-RevoGrid trial dependencies use the official content-addressed registry URLs; installation is anonymous and the lockfile pins integrity. The demo source is MIT. That does **not** license the commercial dependencies for redistribution. Do not publish the local commercial-evaluation build. The existing public Pages pipeline builds in pages mode, which excludes the new Bryntum vendor bundle.
+RevoGrid trial dependencies use the official content-addressed registry URLs; installation is anonymous and the lockfile pins integrity. The demo source is MIT. That does **not** license the commercial dependencies for redistribution. The Pages build includes the Bryntum commercial-evaluation bundle. Publishing it requires appropriate redistribution rights.
 
 ## Reproduce the differences
 
