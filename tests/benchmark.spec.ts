@@ -175,6 +175,16 @@ test('uses one event on two resource rows and marks over-capacity', async ({ pag
   await expect(hotfix(page)).toHaveAttribute('data-event-scheduler-conflict-types', /resource-over-capacity/);
 });
 
+test('deletes an event assigned to multiple resources', async ({ page }) => {
+  const notes = page.locator('[data-event-scheduler-event-id="release-notes"]');
+  await expect(notes).toHaveCount(2);
+  await notes.first().dblclick();
+  const dialog = page.getByRole('dialog').filter({ has: page.getByRole('textbox', { name: 'Title' }) });
+  await dialog.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(notes).toHaveCount(0);
+  await expect(page.getByText(/references unknown event/)).toHaveCount(0);
+});
+
 test('rejects a move into Ravi’s closed weekend without rescheduling', async ({ page }) => {
   const regression = page.locator('[data-event-scheduler-event-id="regression-pass"]').first();
   await expect(cell(page, 'alex', '2026-08-08')).not.toHaveAttribute('data-event-scheduler-availability-kind', 'closed');

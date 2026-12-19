@@ -4,7 +4,6 @@ import {
   DATE_RANGE,
   createScaleFixture,
   resources,
-  schedulerAssignments,
   schedulerAvailability,
   schedulerEvents,
   schedulerResources,
@@ -39,13 +38,11 @@ if (!app) throw new Error('Missing #app');
 app.innerHTML = `
   <main>
     <header>
-      <h1>${isPagesBuild ? 'RevoGrid scheduling surfaces' : 'RevoGrid vs Bryntum: resource scheduling'}</h1>
-      <p>${isPagesBuild
-        ? 'This public reference includes RevoGrid Scheduler and Gantt. The paired evaluation runs locally from the comparison repository.'
-        : 'Schedule the same release work on both event timelines. The Gantt reference is project planning, not the RevoGrid Scheduler implementation.'}</p>
+      <h1>RevoGrid vs Bryntum: resource scheduling</h1>
+      <p>Schedule the same release work on both event timelines. The Gantt reference is project planning, not the RevoGrid Scheduler implementation.</p>
       <nav aria-label="Comparison sections">
         <a href="#scheduler-surface">RevoGrid Scheduler</a> ·
-        ${isPagesBuild ? '' : '<a href="#bryntum-surface">Bryntum Scheduler</a> ·'}
+        <a href="#bryntum-surface">Bryntum Scheduler</a> ·
         <a href="${scale ? './' : '?scale=1'}">${scale ? 'Release fixture' : 'Virtualization fixture'}</a> ·
         ${isPagesBuild ? '' : '<a href="?remote=1">HTTP fixture</a> ·'}
         <a href="#gantt-surface">RevoGrid Gantt reference</a>
@@ -70,7 +67,7 @@ app.innerHTML = `
       <output id="status" aria-live="polite">Ready — move Hotfix deploy to Nina.</output>
       <div class="demo-grid-frame"><div id="scheduler-mount"></div></div>
     </section>
-    ${isPagesBuild ? '' : `<section id="bryntum-surface">
+    <section id="bryntum-surface">
       <small>Operational scheduling</small>
       <h2>Bryntum Scheduler — resource timeline</h2>
       <p>Scheduler Enterprise ${versions.bryntum}, evaluation build without a license key. The basic resource-timeline interactions shown here do not require Enterprise’s scheduling engine.</p>
@@ -79,7 +76,7 @@ app.innerHTML = `
         : 'Use the same Hotfix deploy move and Friday rejection. Release notes is assigned to Sam and Lisa. Double-click to edit, drag an edge to resize, or drag an empty range to create an event.'}</p>
       ${remote || scale ? '' : '<p>For a recurring master, create a readiness check on Lisa’s Monday row, then choose Repeat → Daily and save.</p>'}
       <div id="bryntum-mount"></div>
-    </section>`}
+    </section>
     <section id="gantt-surface" data-plugin="GanttPlugin">
       <small>Project-planning reference</small>
       <h2>RevoGrid Gantt — resource-planning view</h2>
@@ -199,11 +196,11 @@ const scheduler = Object.assign(
     eventScheduler: schedulerConfig,
     eventSchedulerResources: remote ? [] : scale?.resources ?? schedulerResources.map(resource =>
       resource.id === 'ravi' ? { ...resource, calendarId: 'rehearsal-weekdays' } : resource),
-    eventSchedulerAssignments: scale || remote ? [] : schedulerAssignments,
     eventSchedulerAvailability: scale || remote ? [] : schedulerAvailability,
   },
 );
-mountGrid('scheduler-mount', scheduler, structuredClone(remote ? [] : scale?.events ?? schedulerEvents));
+mountGrid('scheduler-mount', scheduler, structuredClone(remote ? [] : scale?.events ?? schedulerEvents.map(event =>
+  event.id === 'release-notes' ? { ...event, resourceIds: ['sam', 'lisa'] } : event)));
 
 scheduler.addEventListener('event-scheduler-event-changed', (event) => {
   const changed = event.detail.event;
@@ -265,7 +262,7 @@ function mountWhenNear(container: HTMLElement, mount: () => Promise<void>) {
   observer.observe(container);
 }
 
-if (import.meta.env.MODE !== 'pages') {
+{
   const bryntumMount = document.querySelector<HTMLElement>('#bryntum-mount')!;
   mountWhenNear(bryntumMount, async () => {
     const { mountBryntum } = await import('./bryntum');
